@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>CashHub</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js"></script>
+
+  <style>
+    body {
+      font-family: Arial;
+      background: #f5f5f5;
+      padding: 10px;
+    }
+
+    .card {
+      background: #00c853;
+      color: white;
+      padding: 20px;
+      border-radius: 15px;
+      text-align: center;
+    }
+
+    button {
+      padding: 10px;
+      margin: 5px;
+      border: none;
+      border-radius: 10px;
+      background: black;
+      color: white;
+    }
+
+    .box {
+      background: white;
+      padding: 15px;
+      border-radius: 10px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="card">
+  <h2 id="balance">₹0.00</h2>
+  <p id="userId">User ID</p>
+</div>
+
+<div class="box">
+  <h3>Refer & Earn</h3>
+  <input id="refLink" readonly style="width:100%">
+  <button onclick="copyRef()">Copy</button>
+</div>
+
+<div class="box">
+  <h3>Withdraw</h3>
+  <button onclick="withdraw()">Open Withdraw Bot</button>
+</div>
+
+<script>
+  // const firebaseConfig = {
+  apiKey: "AIzaSyBu7Bdn8hCF19TOeD4_hAMPwxJLBW_hwEs",
+  authDomain: "cashhub-64f00.firebaseapp.com",
+  databaseURL: "https://cashhub-64f00-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "cashhub-64f00",
+  storageBucket: "cashhub-64f00.firebasestorage.app",
+  messagingSenderId: "463092110904",
+  appId: "1:463092110904:web:fb668b830b74afb36878cd",
+  measurementId: "G-DGKWDQYY3E"
+};
+
+  const app = firebase.initializeApp(firebaseConfig);
+  const db = firebase.firestore();
+
+  let userId = localStorage.getItem("userId");
+
+  if (!userId) {
+    userId = "user_" + Math.floor(Math.random() * 1000000);
+    localStorage.setItem("userId", userId);
+
+    db.collection("users").doc(userId).set({
+      balance: 0,
+      referrals: 0
+    });
+  }
+
+  document.getElementById("userId").innerText = userId;
+
+  // 🔥 Load data
+  db.collection("users").doc(userId).onSnapshot(doc => {
+    if (doc.exists) {
+      document.getElementById("balance").innerText = "₹" + doc.data().balance;
+    }
+  });
+
+  // Referral link
+  const refLink = window.location.origin + "?ref=" + userId;
+  document.getElementById("refLink").value = refLink;
+
+  function copyRef() {
+    navigator.clipboard.writeText(refLink);
+    alert("Copied!");
+  }
+
+  function withdraw() {
+    window.open(http://t.me/cashhub_CH_bot);
+  }
+
+  // Referral system
+  const urlParams = new URLSearchParams(window.location.search);
+  const ref = urlParams.get("ref");
+
+  if (ref && ref !== userId) {
+    const refUser = db.collection("users").doc(ref);
+
+    refUser.update({
+      balance: firebase.firestore.FieldValue.increment(10)
+    });
+  }
+</script>
+
+</body>
+</html>
